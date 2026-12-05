@@ -21,37 +21,83 @@ export const Navbar: React.FC = () => {
     <>
       <AnnouncementBar />
 
-      <header className="sticky top-0 z-40 border-b border-[#38251D]/10 bg-[#FFF9F0]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-16 sm:h-20 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 lg:px-8">
-          {/* Left: Mobile Menu Trigger + Brand Logo */}
-          <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-3 lg:flex-initial">
+      <header className="sticky top-0 z-40 w-full border-b border-[#38251D]/10 bg-[#FFF9F0]/95 backdrop-blur-md">
+        {/* MOBILE & TABLET NAVBAR (< 1024px) */}
+        <div className="mx-auto grid h-16 max-w-7xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-2.5 sm:px-6 lg:hidden">
+          {/* LEFT: Hamburger Menu */}
+          <div className="flex items-center">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation menu"
-              className="shrink-0 rounded-lg p-1.5 sm:p-2 text-[#38251D] hover:bg-[#F0E3D2] lg:hidden transition-colors"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-[#38251D] hover:bg-[#F0E3D2] transition-colors"
             >
               <Menu className="h-5 w-5" />
             </button>
+          </div>
+
+          {/* CENTER: Brand Emblem + Brand Name */}
+          <div className="flex min-w-0 items-center justify-center">
             <Link
               to="/"
               aria-label={siteConfig.brandName}
-              className="flex min-w-0 flex-1 items-center overflow-hidden lg:flex-initial"
+              className="inline-flex min-w-0 max-w-full items-center justify-center overflow-hidden py-1"
             >
-              <span className="hidden sm:flex min-w-0">
-                <SiteLogo />
-              </span>
-              <span className="flex min-w-0 w-full sm:hidden">
+              <span className="inline-flex min-w-0 max-w-full md:hidden">
                 <SiteLogo compact />
+              </span>
+              <span className="hidden md:inline-flex min-w-0 max-w-full">
+                <SiteLogo />
               </span>
             </Link>
           </div>
 
-          {/* Center: Desktop Nav Links */}
-          <nav
-            aria-label="Primary navigation"
-            className="hidden lg:flex items-center lg:gap-5 xl:gap-7 shrink-0"
-          >
+          {/* RIGHT: Search (Tablet 768px+), Wishlist, Cart */}
+          <div className="flex items-center justify-end gap-0.5 sm:gap-1.5">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              aria-label="Search products"
+              className="hidden md:inline-flex h-10 w-10 items-center justify-center rounded-full text-[#38251D] hover:bg-[#F0E3D2]/80 hover:text-[#B95632] transition-colors"
+            >
+              <Search className="h-5 w-5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={openWishlistDrawer}
+              aria-label={`Open wishlist (${wishlistIds.length} items)`}
+              className="relative inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full text-[#38251D] hover:bg-[#F0E3D2]/80 hover:text-[#B95632] transition-colors"
+            >
+              <Heart className="h-[18px] w-[18px] sm:h-5 sm:w-5" />
+              {wishlistIds.length > 0 && (
+                <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#E9B84B] px-1 text-[10px] font-bold text-[#38251D]">
+                  {wishlistIds.length}
+                </span>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={openDrawer}
+              aria-label={`Open shopping cart (${itemCount} items)`}
+              className="inline-flex h-9 sm:h-10 items-center gap-1.5 rounded-full border border-[#38251D]/15 bg-white px-2.5 sm:px-3 text-[#38251D] shadow-2xs hover:border-[#B95632]/40 hover:text-[#B95632] transition-all"
+            >
+              <ShoppingBag className="h-4 w-4 shrink-0" />
+              <span className="text-xs font-semibold leading-none">{itemCount}</span>
+            </button>
+          </div>
+        </div>
+
+        {/* DESKTOP NAVBAR (>= 1024px) */}
+        <div className="mx-auto hidden h-20 max-w-7xl items-center justify-between gap-4 px-8 lg:flex">
+          {/* LEFT: Brand Logo */}
+          <Link to="/" aria-label={siteConfig.brandName} className="shrink-0">
+            <SiteLogo />
+          </Link>
+
+          {/* CENTER: Nav Links */}
+          <nav aria-label="Primary navigation" className="flex items-center gap-6 xl:gap-7">
             {siteConfig.navLinks.map((link) => (
               <NavLink
                 key={link.to}
@@ -77,22 +123,22 @@ export const Navbar: React.FC = () => {
             ))}
           </nav>
 
-          {/* Right: Action Icons */}
-          <div className="flex shrink-0 items-center gap-0.5 sm:gap-2">
+          {/* RIGHT: Action Icons */}
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search products"
-              className="rounded-full p-2 sm:p-2.5 text-[#38251D] hover:bg-[#F0E3D2]/80 hover:text-[#B95632] transition-colors"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#38251D] hover:bg-[#F0E3D2]/80 hover:text-[#B95632] transition-colors"
             >
-              <Search className="h-[18px] w-[18px] sm:h-5 sm:w-5" />
+              <Search className="h-5 w-5" />
             </button>
 
             <button
               type="button"
               onClick={() => setAccountOpen(true)}
               aria-label="Demo customer session"
-              className="hidden sm:inline-flex rounded-full p-2.5 text-[#38251D] hover:bg-[#F0E3D2]/80 hover:text-[#B95632] transition-colors"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#38251D] hover:bg-[#F0E3D2]/80 hover:text-[#B95632] transition-colors"
             >
               <User className="h-5 w-5" />
             </button>
@@ -101,11 +147,11 @@ export const Navbar: React.FC = () => {
               type="button"
               onClick={openWishlistDrawer}
               aria-label={`Open wishlist (${wishlistIds.length} items)`}
-              className="relative rounded-full p-2 sm:p-2.5 text-[#38251D] hover:bg-[#F0E3D2]/80 hover:text-[#B95632] transition-colors"
+              className="relative inline-flex h-10 w-10 items-center justify-center rounded-full text-[#38251D] hover:bg-[#F0E3D2]/80 hover:text-[#B95632] transition-colors"
             >
-              <Heart className="h-[18px] w-[18px] sm:h-5 sm:w-5" />
+              <Heart className="h-5 w-5" />
               {wishlistIds.length > 0 && (
-                <span className="absolute right-0.5 top-0.5 sm:right-1 sm:top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#E9B84B] px-1 text-[10px] font-bold text-[#38251D]">
+                <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#E9B84B] px-1 text-[10px] font-bold text-[#38251D]">
                   {wishlistIds.length}
                 </span>
               )}
@@ -115,16 +161,16 @@ export const Navbar: React.FC = () => {
               type="button"
               onClick={openDrawer}
               aria-label={`Open shopping cart (${itemCount} items)`}
-              className="relative inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-[#38251D]/15 bg-white px-2.5 py-1.5 sm:px-3 sm:py-2 text-[#38251D] shadow-2xs hover:border-[#B95632]/40 hover:text-[#B95632] transition-all"
+              className="inline-flex h-10 items-center gap-2 rounded-full border border-[#38251D]/15 bg-white px-3.5 text-[#38251D] shadow-2xs hover:border-[#B95632]/40 hover:text-[#B95632] transition-all"
             >
-              <ShoppingBag className="h-4 w-4 sm:h-5 sm:w-5" />
+              <ShoppingBag className="h-5 w-5" />
               <span className="text-xs font-semibold">{itemCount}</span>
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile & Tablet Navigation Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <div
@@ -146,23 +192,36 @@ export const Navbar: React.FC = () => {
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ type: 'spring', damping: 28, stiffness: 280 }}
-              className="relative z-10 flex h-full w-80 max-w-[85vw] flex-col overflow-y-auto bg-[#FFF9F0] p-5 sm:p-6 shadow-2xl border-r border-[#38251D]/10"
+              className="relative z-10 flex h-full w-80 max-w-[86vw] flex-col overflow-y-auto bg-[#FFF9F0] p-5 shadow-2xl border-r border-[#38251D]/10"
             >
               <div className="flex items-center justify-between gap-2 border-b border-[#38251D]/10 pb-4">
                 <div className="min-w-0 flex-1">
-                  <SiteLogo compact />
+                  <SiteLogo allowWrap />
                 </div>
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
                   aria-label="Close navigation menu"
-                  className="shrink-0 rounded-lg p-1.5 text-[#38251D]/70 hover:bg-[#F0E3D2]"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#38251D]/70 hover:bg-[#F0E3D2]"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
 
-              <nav className="mt-5 flex flex-1 flex-col gap-1.5">
+              {/* Accessible Mobile Search Trigger */}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setSearchOpen(true);
+                }}
+                className="mt-4 flex w-full items-center gap-2.5 rounded-xl border border-[#38251D]/15 bg-white px-3.5 py-2.5 text-left text-sm text-[#38251D]/65 hover:border-[#B95632]/40 transition-colors"
+              >
+                <Search className="h-4 w-4 shrink-0 text-[#B95632]" />
+                <span>Search khakhra flavours...</span>
+              </button>
+
+              <nav className="mt-4 flex flex-1 flex-col gap-1.5">
                 {siteConfig.navLinks.map((link) => (
                   <NavLink
                     key={link.to}
@@ -187,6 +246,23 @@ export const Navbar: React.FC = () => {
                   type="button"
                   onClick={() => {
                     setMobileMenuOpen(false);
+                    openWishlistDrawer();
+                  }}
+                  className="flex items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-medium text-[#38251D] hover:bg-[#F0E3D2]/70"
+                >
+                  <span className="flex items-center gap-3">
+                    <Heart className="h-4 w-4 text-[#B95632]" />
+                    Saved Wishlist
+                  </span>
+                  <span className="rounded-full bg-[#F0E3D2] px-2 py-0.5 text-xs font-semibold text-[#38251D]">
+                    {wishlistIds.length}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
                     setAccountOpen(true);
                   }}
                   className="flex items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-medium text-[#38251D] hover:bg-[#F0E3D2]/70"
@@ -194,13 +270,19 @@ export const Navbar: React.FC = () => {
                   <User className="h-4 w-4 text-[#B95632]" />
                   Demo Guest Account
                 </button>
+
                 <Link
                   to="/cart"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#38251D] hover:bg-[#F0E3D2]/70"
+                  className="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium text-[#38251D] hover:bg-[#F0E3D2]/70"
                 >
-                  <ShoppingBag className="h-4 w-4 text-[#B95632]" />
-                  View Cart ({itemCount})
+                  <span className="flex items-center gap-3">
+                    <ShoppingBag className="h-4 w-4 text-[#B95632]" />
+                    View Cart
+                  </span>
+                  <span className="rounded-full bg-[#F0E3D2] px-2 py-0.5 text-xs font-semibold text-[#38251D]">
+                    {itemCount}
+                  </span>
                 </Link>
               </nav>
 
