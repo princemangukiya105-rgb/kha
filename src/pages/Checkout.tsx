@@ -182,8 +182,8 @@ export const Checkout: React.FC = () => {
 
       <form onSubmit={handleSubmit} noValidate className="grid gap-8 lg:grid-cols-12">
         {/* Left: Customer Form + Demo Payment */}
-        <div className="lg:col-span-7 space-y-8">
-          <section className="rounded-2xl border border-[#38251D]/12 bg-white p-6 sm:p-8">
+        <div className="min-w-0 lg:col-span-7 space-y-8">
+          <section className="rounded-2xl border border-[#38251D]/12 bg-white p-5 sm:p-8">
             <h1 className="font-serif text-2xl font-semibold text-[#38251D]">
               Customer Information (Demo)
             </h1>
@@ -418,8 +418,8 @@ export const Checkout: React.FC = () => {
         </div>
 
         {/* Right: Order Summary */}
-        <aside className="lg:col-span-5">
-          <div className="sticky top-28 rounded-2xl border border-[#38251D]/12 bg-white p-6 sm:p-8 space-y-5">
+        <aside className="min-w-0 lg:col-span-5">
+          <div className="sticky top-28 rounded-2xl border border-[#38251D]/12 bg-white p-5 sm:p-8 space-y-5">
             <h2 className="font-serif text-xl font-semibold text-[#38251D]">Order Information</h2>
 
             <div className="max-h-72 space-y-3 overflow-y-auto pr-1">

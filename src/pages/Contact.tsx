@@ -44,7 +44,7 @@ export const Contact: React.FC = () => {
         <span className="inline-block rounded-full bg-[#F0E3D2] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#B95632]">
           Demo Contact Page
         </span>
-        <h1 className="mt-3 font-serif text-4xl font-semibold text-[#38251D]">
+        <h1 className="mt-3 font-serif text-3xl font-semibold text-[#38251D] sm:text-4xl">
           Get in Touch
         </h1>
         <p className="mt-2.5 text-sm sm:text-base text-[#38251D]/78">
@@ -56,7 +56,7 @@ export const Contact: React.FC = () => {
 
       <div className="mt-10 grid gap-8 lg:grid-cols-12">
         {/* Left: Placeholders & Map */}
-        <div className="lg:col-span-5 space-y-6">
+        <div className="min-w-0 lg:col-span-5 space-y-6">
           <div className="rounded-2xl border border-[#38251D]/12 bg-white p-6 space-y-5">
             <h2 className="font-serif text-xl font-semibold text-[#38251D]">
               Studio Contact Placeholders
@@ -133,7 +133,7 @@ export const Contact: React.FC = () => {
         </div>
 
         {/* Right: Contact Form */}
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           <div className="rounded-3xl border border-[#38251D]/12 bg-white p-6 sm:p-10">
             <h2 className="font-serif text-2xl font-semibold text-[#38251D]">
               Send a Demo Message

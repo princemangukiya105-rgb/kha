@@ -12,7 +12,7 @@ interface SiteLogoProps {
  */
 export const SiteLogo: React.FC<SiteLogoProps> = ({ compact = false, darkText = true }) => {
   return (
-    <span className="inline-flex min-w-0 max-w-full items-center gap-2 sm:gap-2.5 select-none">
+    <span className="flex min-w-0 w-full items-center gap-2 sm:gap-2.5 select-none">
       <span className="relative flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg sm:rounded-xl border border-[#B95632]/25 bg-[#F0E3D2]/80 shadow-xs">
         <svg
           viewBox="0 0 40 40"
@@ -37,19 +37,19 @@ export const SiteLogo: React.FC<SiteLogoProps> = ({ compact = false, darkText = 
           <circle cx="24.5" cy="24.5" r="1.1" fill="#38251D" />
         </svg>
       </span>
-      <span className="flex min-w-0 flex-col leading-tight">
+      <span className="flex min-w-0 flex-1 flex-col leading-tight">
         <span
           className={`font-serif font-semibold tracking-tight ${
             compact
-              ? 'text-[13px] min-[380px]:text-sm leading-[1.15] line-clamp-2 sm:line-clamp-none sm:text-base'
-              : 'text-base sm:text-lg truncate'
+              ? 'block whitespace-normal break-words text-[12.5px] min-[380px]:text-[13.5px] leading-[1.15]'
+              : 'block truncate text-base sm:text-lg'
           } ${darkText ? 'text-[#38251D]' : 'text-white'}`}
         >
           {siteConfig.brandName}
         </span>
         {!compact && (
           <span
-            className={`text-[10px] uppercase tracking-[0.18em] truncate ${
+            className={`block truncate text-[10px] uppercase tracking-[0.18em] ${
               darkText ? 'text-[#B95632]' : 'text-[#E9B84B]'
             }`}
           >

@@ -15,8 +15,8 @@ export const Footer: React.FC = () => {
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Column 1: Brand */}
-          <div className="space-y-4">
-            <Link to="/" className="inline-block">
+          <div className="min-w-0 space-y-4">
+            <Link to="/" className="block max-w-full">
               <SiteLogo />
             </Link>
             <p className="text-sm leading-relaxed text-[#38251D]/78">

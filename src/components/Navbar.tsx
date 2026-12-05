@@ -33,11 +33,15 @@ export const Navbar: React.FC = () => {
             >
               <Menu className="h-5 w-5" />
             </button>
-            <Link to="/" aria-label={siteConfig.brandName} className="min-w-0 max-w-full">
-              <span className="hidden sm:inline-flex">
+            <Link
+              to="/"
+              aria-label={siteConfig.brandName}
+              className="flex min-w-0 flex-1 items-center overflow-hidden lg:flex-initial"
+            >
+              <span className="hidden sm:flex min-w-0">
                 <SiteLogo />
               </span>
-              <span className="inline-flex min-w-0 max-w-full sm:hidden">
+              <span className="flex min-w-0 w-full sm:hidden">
                 <SiteLogo compact />
               </span>
             </Link>
@@ -145,7 +149,9 @@ export const Navbar: React.FC = () => {
               className="relative z-10 flex h-full w-80 max-w-[85vw] flex-col overflow-y-auto bg-[#FFF9F0] p-5 sm:p-6 shadow-2xl border-r border-[#38251D]/10"
             >
               <div className="flex items-center justify-between gap-2 border-b border-[#38251D]/10 pb-4">
-                <SiteLogo compact />
+                <div className="min-w-0 flex-1">
+                  <SiteLogo compact />
+                </div>
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}

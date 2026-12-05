@@ -53,12 +53,12 @@ export const BulkOrders: React.FC = () => {
     <div>
       {/* Hero Banner */}
       <section className="border-b border-[#38251D]/10 bg-[#38251D] text-[#FFF9F0]">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-20">
-          <div className="lg:col-span-7 space-y-5">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-20">
+          <div className="min-w-0 lg:col-span-7 space-y-5">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#E9B84B]/30 bg-[#E9B84B]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#E9B84B]">
               <Gift className="h-3.5 w-3.5" /> Bulk &amp; Gifting Showcase (Demo)
             </span>
-            <h1 className="font-serif text-4xl font-semibold leading-tight text-white sm:text-5xl">
+            <h1 className="font-serif text-3xl font-semibold leading-tight text-white sm:text-4xl lg:text-5xl">
               Thoughtful Gujarati Snacks for Celebrations &amp; Corporate Gifting
             </h1>
             <p className="max-w-xl text-base leading-relaxed text-[#F0E3D2]/85">
