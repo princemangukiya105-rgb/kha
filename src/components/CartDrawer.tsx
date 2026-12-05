@@ -211,7 +211,7 @@ export const CartDrawer: React.FC = () => {
                     <ArrowRight className="h-4 w-4" />
                   </Link>
 
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
                     <Link
                       to="/cart"
                       onClick={closeDrawer}

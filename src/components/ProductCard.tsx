@@ -98,21 +98,21 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             </span>
           </div>
 
-          <div className="mt-3 grid grid-cols-2 gap-2">
+          <div className="mt-3 grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
             <button
               type="button"
               onClick={() => addItem(product, baseVariant.weight, 1, true)}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#B95632] px-3 py-2.5 text-xs font-semibold text-white hover:bg-[#a04727] transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#B95632] px-3 py-2.5 text-xs font-semibold text-white hover:bg-[#a04727] transition-colors"
             >
-              <ShoppingBag className="h-3.5 w-3.5" />
+              <ShoppingBag className="h-3.5 w-3.5 shrink-0" />
               Add to Cart
             </button>
             <Link
               to={`/product/${product.slug}`}
-              className="inline-flex items-center justify-center gap-1 rounded-xl border border-[#38251D]/20 bg-[#FFF9F0] px-3 py-2.5 text-xs font-semibold text-[#38251D] hover:border-[#B95632] hover:text-[#B95632] transition-colors"
+              className="inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-xl border border-[#38251D]/20 bg-[#FFF9F0] px-3 py-2.5 text-xs font-semibold text-[#38251D] hover:border-[#B95632] hover:text-[#B95632] transition-colors"
             >
               View Details
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="h-3.5 w-3.5 shrink-0" />
             </Link>
           </div>
         </div>

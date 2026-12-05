@@ -12,13 +12,13 @@ interface SiteLogoProps {
  */
 export const SiteLogo: React.FC<SiteLogoProps> = ({ compact = false, darkText = true }) => {
   return (
-    <span className="inline-flex items-center gap-2.5 select-none">
-      <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#B95632]/25 bg-[#F0E3D2]/80 shadow-xs">
+    <span className="inline-flex min-w-0 max-w-full items-center gap-2 sm:gap-2.5 select-none">
+      <span className="relative flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg sm:rounded-xl border border-[#B95632]/25 bg-[#F0E3D2]/80 shadow-xs">
         <svg
           viewBox="0 0 40 40"
           fill="none"
           aria-hidden="true"
-          className="h-7 w-7"
+          className="h-5 w-5 sm:h-7 sm:w-7"
         >
           {/* Traditional roasted khakhra disc motif with subtle cumin/spice specks */}
           <circle cx="20" cy="20" r="15" stroke="#B95632" strokeWidth="1.75" />
@@ -37,17 +37,19 @@ export const SiteLogo: React.FC<SiteLogoProps> = ({ compact = false, darkText = 
           <circle cx="24.5" cy="24.5" r="1.1" fill="#38251D" />
         </svg>
       </span>
-      <span className="flex flex-col leading-tight">
+      <span className="flex min-w-0 flex-col leading-tight">
         <span
-          className={`font-serif text-base sm:text-lg font-semibold tracking-tight ${
-            darkText ? 'text-[#38251D]' : 'text-white'
-          }`}
+          className={`font-serif font-semibold tracking-tight ${
+            compact
+              ? 'text-[13px] min-[380px]:text-sm leading-[1.15] line-clamp-2 sm:line-clamp-none sm:text-base'
+              : 'text-base sm:text-lg truncate'
+          } ${darkText ? 'text-[#38251D]' : 'text-white'}`}
         >
           {siteConfig.brandName}
         </span>
         {!compact && (
           <span
-            className={`text-[10px] uppercase tracking-[0.18em] ${
+            className={`text-[10px] uppercase tracking-[0.18em] truncate ${
               darkText ? 'text-[#B95632]' : 'text-[#E9B84B]'
             }`}
           >

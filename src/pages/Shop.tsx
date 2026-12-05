@@ -176,9 +176,9 @@ export const Shop: React.FC = () => {
       </div>
 
       {/* Controls Bar */}
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3 flex-1 max-w-md">
-          <div className="relative flex-1">
+      <div className="mt-6 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div className="flex w-full items-center gap-2.5 md:flex-1 md:max-w-md">
+          <div className="relative min-w-0 flex-1">
             <Search
               className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#38251D]/45"
               aria-hidden="true"
@@ -187,23 +187,23 @@ export const Shop: React.FC = () => {
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Filter flavours by name or spice..."
+              placeholder="Filter flavours..."
               aria-label="Search khakhra products"
-              className="w-full rounded-xl border border-[#38251D]/15 bg-white py-2.5 pl-10 pr-4 text-sm text-[#38251D] placeholder:text-[#38251D]/45 focus:border-[#B95632] focus:outline-none"
+              className="w-full rounded-xl border border-[#38251D]/15 bg-white py-2.5 pl-10 pr-3 text-sm text-[#38251D] placeholder:text-[#38251D]/45 focus:border-[#B95632] focus:outline-none"
             />
           </div>
 
           <button
             type="button"
             onClick={() => setMobileFilterOpen(true)}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#38251D]/15 bg-white px-4 py-2.5 text-sm font-medium text-[#38251D] lg:hidden hover:border-[#B95632]"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#38251D]/15 bg-white px-3.5 py-2.5 text-sm font-medium text-[#38251D] lg:hidden hover:border-[#B95632]"
           >
             <Filter className="h-4 w-4 text-[#B95632]" />
             Filters
           </button>
         </div>
 
-        <div className="flex items-center justify-between gap-4 sm:justify-end">
+        <div className="flex flex-wrap items-center justify-between gap-3 md:justify-end">
           <p className="text-xs font-medium text-[#38251D]/70">
             Showing <span className="font-semibold text-[#38251D]">{filteredProducts.length}</span>{' '}
             {filteredProducts.length === 1 ? 'product' : 'products'}
@@ -218,7 +218,7 @@ export const Shop: React.FC = () => {
               id="sort-select"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="rounded-xl border border-[#38251D]/15 bg-white px-3.5 py-2 text-xs sm:text-sm font-medium text-[#38251D] focus:border-[#B95632] focus:outline-none"
+              className="rounded-xl border border-[#38251D]/15 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-[#38251D] focus:border-[#B95632] focus:outline-none"
             >
               <option value="featured">Sort: Featured</option>
               <option value="price-asc">Price: Low to High</option>

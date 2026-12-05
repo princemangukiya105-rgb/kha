@@ -72,7 +72,7 @@ export const Home: React.FC = () => {
               <span>THE ART OF AUTHENTIC INDIAN SNACKING</span>
             </div>
 
-            <h1 className="font-serif text-4xl font-semibold leading-[1.12] tracking-tight text-[#38251D] sm:text-5xl lg:text-[54px]">
+            <h1 className="font-serif text-[30px] min-[380px]:text-4xl font-semibold leading-[1.15] tracking-tight text-[#38251D] sm:text-5xl lg:text-[54px]">
               Tradition in Every Bite.{' '}
               <span className="text-[#B95632] italic font-medium">Crunch in Every Moment.</span>
             </h1>
@@ -117,8 +117,8 @@ export const Home: React.FC = () => {
                 alt="Assorted Gujarati khakhra served on a handmade ceramic plate with cumin seeds, fenugreek leaves, and warm masala chai"
                 className="aspect-[4/3] w-full object-cover"
               />
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 rounded-2xl border border-[#38251D]/10 bg-[#FFF9F0]/92 px-4 py-3 backdrop-blur-sm">
-                <div>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#38251D]/10 bg-[#FFF9F0]/95 px-4 py-3 sm:absolute sm:bottom-4 sm:left-4 sm:right-4 sm:flex-nowrap sm:rounded-2xl sm:border sm:bg-[#FFF9F0]/92 sm:backdrop-blur-sm">
+                <div className="min-w-0">
                   <p className="font-serif text-sm font-semibold text-[#38251D]">
                     Signature Tea-Time Collection
                   </p>
@@ -140,7 +140,7 @@ export const Home: React.FC = () => {
 
       {/* SECTION 2: TRUST STRIP */}
       <section className="border-b border-[#38251D]/10 bg-[#F0E3D2]/55">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 py-7 sm:px-6 lg:grid-cols-4 lg:gap-8 lg:px-8">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 min-[420px]:grid-cols-2 gap-4 px-4 py-7 sm:px-6 lg:grid-cols-4 lg:gap-8 lg:px-8">
           {[
             {
               icon: Utensils,
@@ -338,7 +338,7 @@ export const Home: React.FC = () => {
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="overflow-hidden rounded-3xl border border-[#38251D]/12 bg-white shadow-sm">
           <div className="grid items-center lg:grid-cols-12">
-            <div className="p-8 sm:p-10 lg:col-span-5 lg:p-12 space-y-5">
+            <div className="p-6 sm:p-10 lg:col-span-5 lg:p-12 space-y-5">
               <span className="inline-block rounded-full bg-[#E9B84B]/25 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#38251D]">
                 Assorted Flavour Showcase
               </span>

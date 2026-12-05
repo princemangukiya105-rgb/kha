@@ -87,8 +87,8 @@ export const Cart: React.FC = () => {
                     />
                   </Link>
 
-                  <div className="flex flex-1 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="space-y-1.5">
+                  <div className="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="min-w-0 space-y-1.5">
                       <Link
                         to={`/product/${item.slug}`}
                         className="font-serif text-lg font-semibold text-[#38251D] hover:text-[#B95632]"
@@ -129,7 +129,7 @@ export const Cart: React.FC = () => {
                       )}
                     </div>
 
-                    <div className="flex items-center justify-between gap-4 sm:justify-end">
+                    <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-end">
                       {/* Quantity */}
                       <div className="inline-flex items-center rounded-xl border border-[#38251D]/15 bg-[#FFF9F0]">
                         <button

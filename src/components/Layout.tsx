@@ -14,7 +14,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   }, [pathname, search]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FFF9F0] text-[#38251D] overflow-x-hidden">
+    <div className="flex min-h-screen flex-col bg-[#FFF9F0] text-[#38251D] overflow-x-clip">
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />

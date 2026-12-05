@@ -125,7 +125,7 @@ export const ProductDetails: React.FC = () => {
       )}
 
       {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-[#38251D]/70">
+      <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#38251D]/70">
         <Link to="/" className="hover:text-[#B95632]">
           Home
         </Link>
@@ -273,7 +273,7 @@ export const ProductDetails: React.FC = () => {
               <button
                 type="button"
                 onClick={() => addItem(product, selectedWeight, quantity, true)}
-                className="flex flex-1 min-w-[180px] items-center justify-center gap-2 rounded-xl bg-[#B95632] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#a04727] transition-colors"
+                className="flex flex-1 basis-[190px] items-center justify-center gap-2 rounded-xl bg-[#B95632] px-5 py-3.5 text-sm font-semibold text-white hover:bg-[#a04727] transition-colors"
               >
                 <ShoppingBag className="h-4 w-4" />
                 Add to Cart — {formatINR(currentPrice * quantity)}
@@ -481,7 +481,7 @@ export const ProductDetails: React.FC = () => {
           onClick={() => setZoomOpen(false)}
         >
           <div
-            className="relative max-h-[90vh] max-w-3xl overflow-hidden rounded-2xl bg-[#FFF9F0] p-2 shadow-2xl"
+            className="relative max-h-[90vh] w-full max-w-3xl overflow-hidden rounded-2xl bg-[#FFF9F0] p-2 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -495,7 +495,7 @@ export const ProductDetails: React.FC = () => {
             <img
               src={activeImage}
               alt={`${product.name} enlarged`}
-              className="max-h-[82vh] w-auto rounded-xl object-contain"
+              className="max-h-[82vh] w-full rounded-xl object-contain"
             />
           </div>
         </div>

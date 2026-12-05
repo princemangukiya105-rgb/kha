@@ -122,20 +122,20 @@ export const OrderSuccess: React.FC = () => {
                   key={`${item.productId}-${item.weight}`}
                   className="flex items-center justify-between gap-3 p-3.5 text-sm"
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex min-w-0 items-center gap-3">
                     <img
                       src={item.image}
                       alt={item.name}
-                      className="h-12 w-12 rounded-lg object-cover bg-[#F0E3D2]"
+                      className="h-12 w-12 shrink-0 rounded-lg object-cover bg-[#F0E3D2]"
                     />
-                    <div>
-                      <p className="font-semibold text-[#38251D]">{item.name}</p>
+                    <div className="min-w-0">
+                      <p className="font-semibold text-[#38251D] truncate">{item.name}</p>
                       <p className="text-xs text-[#38251D]/65">
                         {item.weight} &times; {item.quantity}
                       </p>
                     </div>
                   </div>
-                  <p className="font-semibold text-[#38251D]">
+                  <p className="shrink-0 font-semibold text-[#38251D]">
                     {formatINR(item.unitPrice * item.quantity)}
                   </p>
                 </div>
