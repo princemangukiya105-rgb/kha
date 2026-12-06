@@ -239,7 +239,7 @@ export const Shop: React.FC = () => {
         </aside>
 
         {/* Products */}
-        <div className="lg:col-span-9">
+        <div className="min-w-0 lg:col-span-9">
           {filteredProducts.length === 0 ? (
             <div className="rounded-2xl border border-[#38251D]/12 bg-white p-10 text-center">
               <h2 className="font-serif text-xl font-semibold text-[#38251D]">
@@ -257,7 +257,7 @@ export const Shop: React.FC = () => {
               </button>
             </div>
           ) : (
-            <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid gap-5 sm:gap-6 sm:grid-cols-2 xl:grid-cols-3">
               {filteredProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}

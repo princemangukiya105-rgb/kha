@@ -12,7 +12,7 @@ export const Footer: React.FC = () => {
 
   return (
     <footer className="border-t border-[#38251D]/15 bg-[#F0E3D2]/65 text-[#38251D]">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 pt-12 pb-20 sm:px-6 sm:pt-14 sm:pb-16 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Column 1: Brand */}
           <div className="min-w-0 space-y-4">

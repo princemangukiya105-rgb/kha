@@ -47,13 +47,13 @@ export const CartDrawer: React.FC = () => {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 28, stiffness: 280 }}
-            className="relative z-10 flex h-full w-full max-w-md flex-col bg-[#FFF9F0] shadow-2xl border-l border-[#38251D]/10"
+            className="relative z-10 flex h-dvh max-h-dvh w-full max-w-[min(100vw,26rem)] flex-col bg-[#FFF9F0] shadow-2xl border-l border-[#38251D]/10"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-[#38251D]/10 px-5 py-4">
-              <div className="flex items-center gap-2.5">
-                <ShoppingBag className="h-5 w-5 text-[#B95632]" />
-                <h2 className="font-serif text-xl font-semibold text-[#38251D]">
+            <div className="flex shrink-0 items-center justify-between border-b border-[#38251D]/10 px-4 py-3.5 sm:px-5 sm:py-4">
+              <div className="flex min-w-0 items-center gap-2">
+                <ShoppingBag className="h-5 w-5 shrink-0 text-[#B95632]" />
+                <h2 className="truncate font-serif text-lg sm:text-xl font-semibold text-[#38251D]">
                   Your Demo Cart ({itemCount})
                 </h2>
               </div>
@@ -61,7 +61,7 @@ export const CartDrawer: React.FC = () => {
                 type="button"
                 onClick={closeDrawer}
                 aria-label="Close cart drawer"
-                className="rounded-lg p-1.5 text-[#38251D]/70 hover:bg-[#F0E3D2] transition-colors"
+                className="shrink-0 rounded-lg p-1.5 text-[#38251D]/70 hover:bg-[#F0E3D2] transition-colors"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -69,7 +69,7 @@ export const CartDrawer: React.FC = () => {
 
             {/* Free Shipping Progress */}
             {items.length > 0 && (
-              <div className="border-b border-[#38251D]/10 bg-[#F0E3D2]/60 px-5 py-2.5 text-xs text-[#38251D]">
+              <div className="shrink-0 border-b border-[#38251D]/10 bg-[#F0E3D2]/60 px-4 py-2 text-xs text-[#38251D] sm:px-5 sm:py-2.5">
                 {remainingForFreeShipping === 0 ? (
                   <p className="font-medium text-emerald-800">
                     Free sample delivery unlocked on this demo order!
@@ -83,7 +83,7 @@ export const CartDrawer: React.FC = () => {
             )}
 
             {/* Body */}
-            <div className="flex-1 overflow-y-auto p-5">
+            <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-5">
               {items.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center text-center py-12">
                   <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#F0E3D2] text-[#B95632]">
@@ -123,7 +123,7 @@ export const CartDrawer: React.FC = () => {
                       </Link>
                       <div className="flex flex-1 flex-col justify-between min-w-0">
                         <div className="flex items-start justify-between gap-2">
-                          <div>
+                          <div className="min-w-0 flex-1">
                             <Link
                               to={`/product/${item.slug}`}
                               onClick={closeDrawer}
@@ -139,7 +139,7 @@ export const CartDrawer: React.FC = () => {
                             type="button"
                             onClick={() => removeItem(item.productId, item.weight)}
                             aria-label={`Remove ${item.name} (${item.weight})`}
-                            className="rounded-md p-1 text-[#38251D]/45 hover:bg-[#F0E3D2] hover:text-[#B95632]"
+                            className="shrink-0 rounded-md p-1.5 text-[#38251D]/50 hover:bg-[#F0E3D2] hover:text-[#B95632]"
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>
@@ -185,7 +185,7 @@ export const CartDrawer: React.FC = () => {
 
             {/* Footer */}
             {items.length > 0 && (
-              <div className="border-t border-[#38251D]/10 bg-white px-5 py-4 space-y-3">
+              <div className="shrink-0 border-t border-[#38251D]/10 bg-white px-4 py-3.5 sm:px-5 sm:py-4 space-y-3">
                 <div className="space-y-1.5 text-sm">
                   <div className="flex justify-between text-[#38251D]/75">
                     <span>Sample Subtotal</span>

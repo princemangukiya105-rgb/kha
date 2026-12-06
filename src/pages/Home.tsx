@@ -59,46 +59,46 @@ export const Home: React.FC = () => {
     <div>
       {/* SECTION 1: HERO */}
       <section className="relative overflow-hidden border-b border-[#38251D]/10 bg-[#FFF9F0]">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-7 px-4 py-6 sm:gap-10 sm:px-6 sm:py-10 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-12">
           {/* Left Copy */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="lg:col-span-6 space-y-6"
+            className="min-w-0 lg:col-span-6 space-y-4 sm:space-y-5"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#B95632]/25 bg-[#F0E3D2]/75 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B95632]">
-              <Sparkles className="h-3.5 w-3.5 text-[#E9B84B]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#B95632]/25 bg-[#F0E3D2]/75 px-3 py-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.15em] text-[#B95632]">
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#E9B84B]" />
               <span>THE ART OF AUTHENTIC INDIAN SNACKING</span>
             </div>
 
-            <h1 className="font-serif text-[30px] min-[380px]:text-4xl font-semibold leading-[1.15] tracking-tight text-[#38251D] sm:text-5xl lg:text-[54px]">
+            <h1 className="font-serif text-[28px] min-[375px]:text-[32px] font-semibold leading-[1.13] tracking-tight text-[#38251D] sm:text-[42px] lg:text-[50px]">
               Tradition in Every Bite.{' '}
               <span className="text-[#B95632] italic font-medium">Crunch in Every Moment.</span>
             </h1>
 
-            <p className="max-w-xl text-base leading-relaxed text-[#38251D]/80 sm:text-lg">
+            <p className="max-w-xl text-sm leading-relaxed text-[#38251D]/80 sm:text-base lg:text-lg">
               Discover the irresistible taste of traditional khakhra, crafted for those who love
               authentic Indian flavours.
             </p>
 
-            <div className="flex flex-col gap-3.5 pt-2 sm:flex-row sm:items-center">
+            <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
               <Link
                 to="/shop"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#B95632] px-7 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-[#a04727] transition-all"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#B95632] px-6 py-3 sm:px-7 sm:py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-[#a04727] transition-all"
               >
                 Explore Our Khakhra
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/our-story"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#38251D]/20 bg-white px-7 py-3.5 text-sm font-semibold text-[#38251D] hover:border-[#B95632] hover:text-[#B95632] transition-all"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#38251D]/20 bg-white px-6 py-3 sm:px-7 sm:py-3.5 text-sm font-semibold text-[#38251D] hover:border-[#B95632] hover:text-[#B95632] transition-all"
               >
                 Discover Our Story
               </Link>
             </div>
 
-            <p className="text-xs text-[#38251D]/60">
+            <p className="text-[11px] sm:text-xs text-[#38251D]/60">
               *Client Demo Storefront — Illustrative flavours, sample INR pricing, and simulated
               checkout flow.
             </p>
@@ -109,20 +109,20 @@ export const Home: React.FC = () => {
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="lg:col-span-6"
+            className="min-w-0 lg:col-span-6"
           >
-            <div className="relative overflow-hidden rounded-3xl border border-[#38251D]/12 bg-[#F0E3D2] shadow-xl">
+            <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-[#38251D]/12 bg-[#F0E3D2] shadow-lg">
               <img
                 src="/images/hero-khakhra.jpg"
                 alt="Assorted Gujarati khakhra served on a handmade ceramic plate with cumin seeds, fenugreek leaves, and warm masala chai"
-                className="aspect-[4/3] w-full object-cover"
+                className="aspect-[16/11] sm:aspect-[4/3] w-full object-cover"
               />
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#38251D]/10 bg-[#FFF9F0]/95 px-4 py-3 sm:absolute sm:bottom-4 sm:left-4 sm:right-4 sm:flex-nowrap sm:rounded-2xl sm:border sm:bg-[#FFF9F0]/92 sm:backdrop-blur-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-[#38251D]/10 bg-[#FFF9F0]/95 px-4 py-2.5 sm:absolute sm:bottom-4 sm:left-4 sm:right-4 sm:flex-nowrap sm:rounded-2xl sm:border sm:bg-[#FFF9F0]/92 sm:py-3 sm:backdrop-blur-sm">
                 <div className="min-w-0">
                   <p className="font-serif text-sm font-semibold text-[#38251D]">
                     Signature Tea-Time Collection
                   </p>
-                  <p className="text-xs text-[#38251D]/70">
+                  <p className="text-xs text-[#38251D]/70 truncate">
                     Jeera, Methi, Masala, Millet &amp; Special Varieties (Demo)
                   </p>
                 </div>
@@ -140,7 +140,7 @@ export const Home: React.FC = () => {
 
       {/* SECTION 2: TRUST STRIP */}
       <section className="border-b border-[#38251D]/10 bg-[#F0E3D2]/55">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 min-[420px]:grid-cols-2 gap-4 px-4 py-7 sm:px-6 lg:grid-cols-4 lg:gap-8 lg:px-8">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-3.5 px-4 py-5 sm:gap-6 sm:px-6 sm:py-6 lg:grid-cols-4 lg:gap-8 lg:px-8">
           {[
             {
               icon: Utensils,
@@ -163,13 +163,17 @@ export const Home: React.FC = () => {
               sub: 'Smooth online cart & WhatsApp flow',
             },
           ].map((item) => (
-            <div key={item.title} className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#B95632]/20 bg-[#FFF9F0] text-[#B95632]">
-                <item.icon className="h-5 w-5" />
+            <div key={item.title} className="flex min-w-0 items-start gap-2.5 sm:gap-3">
+              <div className="flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg sm:rounded-xl border border-[#B95632]/20 bg-[#FFF9F0] text-[#B95632]">
+                <item.icon className="h-4 w-4 sm:h-5 sm:w-5" />
               </div>
-              <div>
-                <h2 className="font-sans text-sm font-semibold text-[#38251D]">{item.title}</h2>
-                <p className="mt-0.5 text-xs text-[#38251D]/70 leading-snug">{item.sub}</p>
+              <div className="min-w-0">
+                <h2 className="font-sans text-xs sm:text-sm font-semibold text-[#38251D] leading-snug">
+                  {item.title}
+                </h2>
+                <p className="mt-0.5 text-[11px] sm:text-xs text-[#38251D]/70 leading-snug">
+                  {item.sub}
+                </p>
               </div>
             </div>
           ))}

@@ -71,8 +71,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       {/* Content */}
       <div className="flex flex-1 flex-col p-4 sm:p-5">
         <div className="flex items-center justify-between gap-2 text-[11px] font-medium uppercase tracking-wider text-[#B95632]">
-          <span>{product.categoryLabel}</span>
-          <span className="text-[#38251D]/55">{product.spiceLevel}</span>
+          <span className="truncate">{product.categoryLabel}</span>
+          <span className="shrink-0 text-[#38251D]/55">{product.spiceLevel}</span>
         </div>
 
         <Link to={`/product/${product.slug}`} className="mt-1.5 block">
@@ -81,7 +81,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           </h3>
         </Link>
 
-        <p className="mt-1.5 text-sm text-[#38251D]/72 line-clamp-2 leading-relaxed">
+        <p className="mt-1.5 text-sm text-[#38251D]/72 line-clamp-2 min-h-[2.6rem] leading-relaxed">
           {product.shortDescription}
         </p>
 
